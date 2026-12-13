@@ -1,4 +1,4 @@
-#  Inverted Search
+# 🔍 Inverted Search
 
 > Find a word across many files **without opening every file.**
 
@@ -225,6 +225,11 @@ cat apple apple apple
 apple
 ```
 
+`file4.txt` (used for the Update option)
+```
+apple banana orange cat
+```
+
 ---
 
 ## 🖥️ Menu and Sample Output
@@ -242,56 +247,37 @@ apple
 +------------------------------+
 ```
 
-**Create Database** with `./a.out file1.txt file2.txt file3.txt file1.txt file5.txt`
+### 1. Create Database
 
-```
-INFO: file1.txt file, Successfully inserted!
-INFO: file2.txt file, Successfully inserted!
-INFO: file3.txt file, Successfully inserted!
-ERROR: Duplicate file found (file1.txt)
-ERROR: Unable to open file5.txt file
+Run with a duplicate file (`file1.txt`) and a file that does not exist (`file5.txt`). Both are reported and skipped, and only the valid files are used.
 
-Database Created Successfully!!
+```bash
+./a.out file1.txt file2.txt file3.txt file1.txt file5.txt
 ```
 
-**Display Database**
+![Create Database](create_database.jpeg)
 
-```
-Index  Word     File Count  Filename     Count
-0      apple    3           file1.txt    1
-                            file2.txt    3
-                            file3.txt    1
-0      ant      1           file1.txt    2
-2      cat      1           file2.txt    1
-```
+### 2. Display Database
 
-**Search Word** (`Apple`)
+![Display Database](display_database.jpeg)
 
-```
-Word found in the database
-Index  Word     File Count  Filename     Count
-0      apple    3           file1.txt    1
-                            file2.txt    3
-                            file3.txt    1
-```
+### 3. Search Word
 
-**Update Database** (`file4.txt` contains `apple banana orange cat`)
+Searching `Apple` finds `apple`, because the search is not case-sensitive.
 
-```
-Database updated with file4.txt
-```
+![Search Word](search_word.jpeg)
 
-After the update: `apple` appears in 4 files, `cat` in 2 files, and `banana` and `orange` are new words.
+### 4. Save Database
 
-> 📸 Add your terminal screenshots to a `screenshots/` folder and link them here:
->
-> ```markdown
-> ![Create Database](screenshots/create_database.jpeg)
-> ![Display Database](screenshots/display_database.jpeg)
-> ![Search Word](screenshots/search_word.jpeg)
-> ![Save Database](screenshots/save_database.jpeg)
-> ![Update Database](screenshots/update_database.jpeg)
-> ```
+Saves the database to `database.txt`.
+
+![Save Database](save_database.jpeg)
+
+### 5. Update Database
+
+Adds `file4.txt` to the existing database. `apple` now appears in 4 files, `cat` in 2 files, and `banana` and `orange` are new words.
+
+![Update Database](update_database.jpeg)
 
 ---
 
@@ -313,22 +299,23 @@ After the update: `apple` appears in 4 files, `cat` in 2 files, and `banana` and
 
 ## 📁 Project Structure
 
-Adjust this to match your repository.
-
 ```
 Inverted_Search/
-├── main.c            # menu and program flow
-├── file_validation.c # argument and file validation, file list
-├── create_db.c       # hash function, insert_db, create_db, display
-├── search_db.c       # search
-├── save_db.c         # save to database.txt
-├── update_db.c       # update with a new file
-├── inverted_search.h # structures and function prototypes
-├── file1.txt
+├── main.c                  # menu and program flow
+├── validation.c            # argument and file validation
+├── file_list.c             # singly linked list of valid files
+├── database.c              # hash function, insert, create, display, search, save, update
+├── inverted_search.h       # structures and function prototypes
+├── file1.txt               # sample input files
 ├── file2.txt
 ├── file3.txt
-├── database.txt      # generated on save / exit
-├── screenshots/
+├── file4.txt               # used to test Update
+├── database.txt            # saved database
+├── create_database.jpeg    # output screenshots
+├── display_database.jpeg
+├── search_word.jpeg
+├── save_database.jpeg
+├── update_database.jpeg
 └── README.md
 ```
 
@@ -346,7 +333,7 @@ Inverted_Search/
 **Tharis Selvaraj**
 
 - GitHub: [github.com/tharis04](https://github.com/tharis04)
-- LinkedIn: [linkedin.com/in/tharis-selvaraj](https://linkedin.com/in/tharis-selvaraj)
+- LinkedIn: [linkedin.com/in/tharis-selvaraj](https://linkedin.com/in/tharis-selvaraj04)
 
 Built as part of training at **Emertxe Information Technologies**.
 
