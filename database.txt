@@ -1,0 +1,5 @@
+#0;apple;4;file1.txt;1;file2.txt;3;file3.txt;1;file4.txt;1
+#0;ant;1;file1.txt;2
+#1;banana;1;file4.txt;1
+#2;cat;2;file2.txt;1;file4.txt;1
+#14;orange;1;file4.txt;1
